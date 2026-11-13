@@ -19,12 +19,6 @@
     <Compile Update="FormMain.Designer.cs">
       <DependentUpon>FormMain.cs</DependentUpon>
     </Compile>
-    <Compile Update="FormPlayer.cs">
-      <SubType>Form</SubType>
-    </Compile>
-    <Compile Update="FormPlayer.Designer.cs">
-      <DependentUpon>FormPlayer.cs</DependentUpon>
-    </Compile>
     <Compile Update="Program.cs" />
     <Compile Update="Properties\AssemblyInfo.cs" />
     <Compile Update="Properties\Resources.Designer.cs">
@@ -72,8 +66,6 @@
   </ItemGroup>
   <ItemGroup>
     <PackageReference Include="MediaDevices" Version="2.0.0" />
-    <PackageReference Include="NAudio" Version="3.3.0" />
-    <PackageReference Include="NAudio.WinForms" Version="3.3.0" />
     <PackageReference Include="TagLibSharp" Version="2.3.0" />
   </ItemGroup>
   <ItemGroup>

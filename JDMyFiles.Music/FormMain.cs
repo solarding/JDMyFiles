@@ -2,6 +2,7 @@
 using MediaDevices;
 using System;
 using System.Collections.Generic;
+using System.Diagnostics;
 using System.Drawing;
 using System.Drawing.Drawing2D;
 using System.Drawing.Imaging;
@@ -309,9 +310,7 @@ namespace JD
                 return;
             }
 
-            using var formPlayer = new FormPlayer(filename);
-            formPlayer.StartPosition = FormStartPosition.CenterParent;
-            formPlayer.ShowDialog(this);
+            Process.Start(new ProcessStartInfo(filename) { UseShellExecute = true });
 
         }
 
