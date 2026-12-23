@@ -14,7 +14,7 @@ namespace JD.PhotoDuplicates
     {
         private CancellationTokenSource? cancellationTokenSource;
         private readonly ConcurrentDictionary<ulong, List<FileInfo>> _hashT = []; // Thread-safe
-        private readonly Dictionary<ulong, string> keepList = [];
+        private readonly Dictionary<ulong, string> _listOfKeep = [];
 
         public FormMainDuplicate()
         {
@@ -84,16 +84,18 @@ namespace JD.PhotoDuplicates
         {
             var rootPath = comboBox1.Text.Length;
             var dispensableFolder = "DCIM"; //TODO in 1.1, make a customizable list of choices. maybe through drag and drop
-            keepList.Clear();
+            _listOfKeep.Clear();
 
             lv.BeginUpdate();
             // Process and handle duplicates
             foreach (var pair in _hashT.Where(kvp => kvp.Value.Count > 1))
             {
                 //check again, fl might be deleted somewhere else
-                for (int i = 0; i < pair.Value.Count; i++) { if (pair.Value[i].Exists == false) pair.Value.RemoveAt(i); }
+                pair.Value.RemoveAll(f => { f.Refresh(); return !f.Exists; });
+                if (pair.Value.Count <= 1) continue;
 
                 var item = lv.Items.Add($"{pair.Key:X16}");
+                item.UseItemStyleForSubItems = false;
                 item.SubItems.Add($"{pair.Value.Count} duplicates)");
                 var duplicates = pair.Value;
 
@@ -106,12 +108,20 @@ namespace JD.PhotoDuplicates
                     restOfDups = duplicates.Except([keep]).ToList();
                 }
                 item.SubItems.Add($"{keep.FullName[rootPath..]} ({keep.Length / 1024f / 1024f:#.##}MB)");
-                keepList.Add(pair.Key, keep.FullName);
+                _listOfKeep.Add(pair.Key, keep.FullName);
 
                 for (int i = 0; i < restOfDups.Count; i++)
                 {
-                    if (i < 2) item.SubItems.Add($"{restOfDups[i].FullName[rootPath..]} ({restOfDups[i].Length / 1024f / 1024f:#.##}MB)");
-                    else { item.SubItems.AddRange(restOfDups.Skip(2).Select(f => f.FullName[..rootPath]).ToArray()); }
+                    if (i < 2)
+                    {
+                        var subItem = item.SubItems.Add($"{restOfDups[i].FullName[rootPath..]} ({restOfDups[i].Length / 1024f / 1024f:#.##}MB)");
+                        subItem.Tag = restOfDups[i].FullName;
+                    }
+                    else
+                    {
+                        item.SubItems.AddRange(restOfDups.Skip(2).Select(f => new ListViewItem.ListViewSubItem(item, f.FullName[..rootPath]) { Tag = f.FullName }).ToArray());
+                        break;
+                    }
                 }
             }
             lv.EndUpdate();
@@ -232,14 +242,34 @@ namespace JD.PhotoDuplicates
 
         private void btnDelDuplicate_Click(object sender, EventArgs e)
         {
-            foreach (var keep in keepList)
+            var strikeoutFont = new Font(lv.Font, FontStyle.Strikeout);
+            foreach (var keep in _listOfKeep)
             {
                 var dupliates = _hashT[keep.Key] ?? throw new Exception($"The to be kept file for {keep.Key} is missing!");
+                var lvItem = lv.Items.Cast<ListViewItem>().FirstOrDefault(i => i.Text == $"{keep.Key:X16}");
+                if (lvItem != null)
+                {
+                    lvItem.UseItemStyleForSubItems = false;
+                    lvItem.EnsureVisible();
+                }
+
                 foreach (var dup in dupliates.Where(f => f.FullName != keep.Value))
                 {
                     try
                     {
-                        if (File.Exists(dup.FullName)) dup.Delete(); lblInfo.Text = $"deleted: {dup.FullName}";
+                        if (File.Exists(dup.FullName)) dup.Delete();
+                        lblInfo.Text = $"deleted: {dup.FullName}";
+
+                        if (lvItem != null)
+                        {
+                            var subItem = lvItem.SubItems.Cast<ListViewItem.ListViewSubItem>()
+                                .FirstOrDefault(s => string.Equals(s.Tag as string, dup.FullName, StringComparison.OrdinalIgnoreCase));
+                            if (subItem != null)
+                            {
+                                subItem.Font = strikeoutFont;
+                                subItem.ForeColor = Color.Gray;
+                            }
+                        }
                     }
                     catch (Exception ex)
                     {

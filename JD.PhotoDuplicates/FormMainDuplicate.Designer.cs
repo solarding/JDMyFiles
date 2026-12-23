@@ -76,12 +76,12 @@ namespace JD.PhotoDuplicates
             lv.Groups.AddRange(new ListViewGroup[] { listViewGroup1, listViewGroup2 });
             lv.Items.AddRange(new ListViewItem[] { listViewItem1, listViewItem2, listViewItem3, listViewItem4, listViewItem5 });
             lv.LabelEdit = true;
-            lv.Location = new Point(0, 78);
+            lv.Location = new Point(0, 76);
             lv.Margin = new Padding(3, 4, 3, 4);
             lv.MultiSelect = false;
             lv.Name = "lv";
             lv.ShowGroups = false;
-            lv.Size = new Size(1157, 461);
+            lv.Size = new Size(1443, 461);
             lv.TabIndex = 1;
             lv.UseCompatibleStateImageBehavior = false;
             lv.View = View.Details;
@@ -136,7 +136,7 @@ namespace JD.PhotoDuplicates
             panel1.Dock = DockStyle.Top;
             panel1.Location = new Point(0, 0);
             panel1.Name = "panel1";
-            panel1.Size = new Size(1157, 78);
+            panel1.Size = new Size(1443, 78);
             panel1.TabIndex = 17;
             // 
             // btnSave
@@ -169,9 +169,9 @@ namespace JD.PhotoDuplicates
             // 
             btnDelDuplicate.Image = Properties.Resources.CleanData_16x;
             btnDelDuplicate.ImageAlign = ContentAlignment.MiddleLeft;
-            btnDelDuplicate.Location = new Point(629, 12);
+            btnDelDuplicate.Location = new Point(958, 15);
             btnDelDuplicate.Name = "btnDelDuplicate";
-            btnDelDuplicate.Size = new Size(165, 32);
+            btnDelDuplicate.Size = new Size(203, 32);
             btnDelDuplicate.TabIndex = 25;
             btnDelDuplicate.Text = "Delete Non-Kept";
             btnDelDuplicate.UseVisualStyleBackColor = true;
@@ -179,7 +179,7 @@ namespace JD.PhotoDuplicates
             // 
             // btnRefreshList
             // 
-            btnRefreshList.Location = new Point(547, 12);
+            btnRefreshList.Location = new Point(788, 15);
             btnRefreshList.Name = "btnRefreshList";
             btnRefreshList.Size = new Size(100, 32);
             btnRefreshList.TabIndex = 24;
@@ -190,7 +190,7 @@ namespace JD.PhotoDuplicates
             // progressBar1
             // 
             progressBar1.Anchor = AnchorStyles.Top | AnchorStyles.Right;
-            progressBar1.Location = new Point(965, 48);
+            progressBar1.Location = new Point(1251, 48);
             progressBar1.Name = "progressBar1";
             progressBar1.Size = new Size(180, 15);
             progressBar1.TabIndex = 23;
@@ -213,7 +213,7 @@ namespace JD.PhotoDuplicates
             lblInfo.Font = new Font("Microsoft YaHei", 8.25F, FontStyle.Regular, GraphicsUnit.Point, 0);
             lblInfo.Location = new Point(17, 44);
             lblInfo.Name = "lblInfo";
-            lblInfo.Size = new Size(16, 16);
+            lblInfo.Size = new Size(22, 23);
             lblInfo.TabIndex = 21;
             lblInfo.Text = "...";
             // 
@@ -233,9 +233,9 @@ namespace JD.PhotoDuplicates
             // 
             lblVersion.Anchor = AnchorStyles.Top | AnchorStyles.Right;
             lblVersion.AutoSize = true;
-            lblVersion.Location = new Point(1053, 13);
+            lblVersion.Location = new Point(1339, 13);
             lblVersion.Name = "lblVersion";
-            lblVersion.Size = new Size(42, 17);
+            lblVersion.Size = new Size(61, 24);
             lblVersion.TabIndex = 19;
             lblVersion.Text = "lblVer";
             // 
@@ -256,19 +256,19 @@ namespace JD.PhotoDuplicates
             comboBox1.AutoCompleteMode = AutoCompleteMode.SuggestAppend;
             comboBox1.AutoCompleteSource = AutoCompleteSource.FileSystemDirectories;
             comboBox1.FormattingEnabled = true;
-            comboBox1.Items.AddRange(new object[] { "D:\\Photos" });
+            comboBox1.Items.AddRange(new object[] { "D:\\Photos", "C:\\Users\\solar\\Pictures\\JD_Photos", "E:\\Backup\\Photos" });
             comboBox1.Location = new Point(17, 15);
             comboBox1.Margin = new Padding(3, 4, 3, 4);
             comboBox1.Name = "comboBox1";
-            comboBox1.Size = new Size(340, 25);
+            comboBox1.Size = new Size(340, 32);
             comboBox1.TabIndex = 17;
             comboBox1.Text = "D:\\Photos";
             // 
             // FormMainDuplicate
             // 
-            AutoScaleDimensions = new SizeF(7F, 17F);
+            AutoScaleDimensions = new SizeF(11F, 24F);
             AutoScaleMode = AutoScaleMode.Font;
-            ClientSize = new Size(1157, 539);
+            ClientSize = new Size(1443, 537);
             Controls.Add(panel1);
             Controls.Add(lv);
             Font = new Font("Microsoft YaHei", 9F);
